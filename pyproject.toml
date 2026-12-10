@@ -24,7 +24,9 @@ classifiers = [
 authors = [
   { name = "The SunPy Developers", email = "sunpy@googlegroups.com" },
 ]
-dependencies = ["numpy"]
+dependencies = [
+  "numpy>=1.26.0"
+]
 dynamic = ["version"]
 
 [project.optional-dependencies]
