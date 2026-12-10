@@ -1,7 +1,14 @@
 ``pyflct``
 ==========
 
+.. image:: http://img.shields.io/badge/powered%20by-SunPy-orange.svg?style=flat
+    :target: http://www.sunpy.org
+    :alt: Powered by SunPy Badge
+
 A Python wrapper for Fourier Local Correlation Tracking.
+
+pyflct is a Python wrapper around the `Fourier Local Correlation Tracking C library <http://cgem.ssl.berkeley.edu/cgi-bin/cgem/FLCT/home>`__.
+`Our built documentation is available here <https://pyflct.readthedocs.io/en/latest/>`__.
 
 Usage of Generative AI
 ----------------------

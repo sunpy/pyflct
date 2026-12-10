@@ -5,6 +5,7 @@
 # http://www.sphinx-doc.org/en/master/config
 
 import datetime
+import os
 
 from packaging.version import Version
 
@@ -49,6 +50,7 @@ extensions = [
     "sphinx_automodapi.automodapi",
     "sphinx_automodapi.smart_resolver",
     "sphinx_changelog",
+    "sphinx_gallery.gen_gallery",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -68,10 +70,20 @@ master_doc = "index"
 # Treat everything in single ` as a Python reference.
 default_role = "py:obj"
 
+# Disable having a separate return type row
+napoleon_use_rtype = False
+# Use numpy-style docstrings
+napoleon_google_docstring = False
+
 # -- Options for intersphinx extension ---------------------------------------
 
-# Example configuration for intersphinx: refer to the Python standard library.
-intersphinx_mapping = {"python": ("https://docs.python.org/", None)}
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "matplotlib": ("https://matplotlib.org/stable/", None),
+    "sunpy": ("https://docs.sunpy.org/en/stable/", None),
+    "astropy": ("https://docs.astropy.org/en/stable/", None),
+}
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -91,6 +103,8 @@ graphviz_dot_args = [
     "-Gfontname=Helvetica Neue, Helvetica, Arial, sans-serif",
 ]
 
+html_extra_path = ["robots.txt"]
+
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
@@ -104,5 +118,22 @@ graphviz_dot_args = [
 # the docs. For more options, see:
 # https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html#confval-autoclass_content
 autoclass_content = "both"
+
+# -- Sphinx Gallery ------------------------------------------------------------
+from sunpy_sphinx_theme import PNG_ICON
+
+sphinx_gallery_conf = {
+    "backreferences_dir": os.path.join("generated", "modules"),
+    "filename_pattern": "^((?!skip_).)*$",
+    "examples_dirs": os.path.join("..", "examples"),
+    "within_subsection_order": "ExampleTitleSortKey",
+    "gallery_dirs": os.path.join("generated", "gallery"),
+    "default_thumb_file": PNG_ICON,
+    "abort_on_example_error": False,
+    "plot_gallery": "True",
+    "remove_config_comments": True,
+    "doc_module": ("pyflct"),
+    "only_warn_on_example_error": True,
+}
 
 # -- Other options ----------------------------------------------------------

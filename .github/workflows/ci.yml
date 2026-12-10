@@ -39,6 +39,9 @@ jobs:
       submodules: false
       coverage: codecov-oidc
       toxdeps: tox-pypi-filter
+      libraries: |
+        apt:
+          - libfftw3-dev
       envs: |
         - linux: py313
 
@@ -65,6 +68,11 @@ jobs:
       submodules: false
       coverage: codecov-oidc
       toxdeps: tox-pypi-filter
+      libraries: |
+        apt:
+          - libfftw3-dev
+        brew:
+          - fftw
       posargs: -n auto
       envs: |
         - linux: py314
@@ -85,6 +93,7 @@ jobs:
       libraries: |
         apt:
           - graphviz
+          - libfftw3-dev
       envs: |
         - linux: build_docs
 
@@ -103,13 +112,11 @@ jobs:
       sdist: true
       targets: |
         - cp{312,313,314}-manylinux*_x86_64
-        - cp{312,313,314}-macosx_x86_64
-        - cp{312,313,314}-macosx_arm64
-        - cp{312,313,314}-win_amd64
         - target: cp{312,313,314}-manylinux_aarch64
           runs-on: ubuntu-24.04-arm
       test_extras: 'tests'
       test_command: 'pytest -p no:warnings --doctest-rst --pyargs pyflct'
+      libraries: libfftw3-dev
       submodules: false
       save_artifacts: true
       upload_to_pypi: false
