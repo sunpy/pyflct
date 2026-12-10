@@ -1,13 +1,13 @@
 import os
-import sys
 import platform
 import subprocess
-from glob import glob
+import sys
 from collections import defaultdict
-from distutils.core import Extension
+from glob import glob
 
 import numpy as np
 from extension_helpers import get_compiler
+from setuptools import Extension
 
 ROOT = os.path.dirname(__file__)
 

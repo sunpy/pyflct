@@ -1,0 +1,47 @@
+{
+  "template": "gh:sunpy/package-template",
+  "commit": "e4d8810da99a6dfceaabaa620c58fee31e2152ab",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "package_name": "pyflct",
+      "module_name": "pyflct",
+      "short_description": "A Python wrapper for Fourier Local Correlation Tracking.",
+      "author_name": "The SunPy Developers",
+      "author_email": "sunpy@googlegroups.com",
+      "project_url": "",
+      "github_repo": "sunpy/pyflct",
+      "sourcecode_url": "https://github.com/sunpy/pyflct",
+      "download_url": "https://pypi.org/project/pyflct",
+      "documentation_url": "https://pyflct.readthedocs.io/",
+      "changelog_url": "https://pyflct.readthedocs.io/en/stable/whatsnew/changelog.html",
+      "issue_tracker_url": "https://github.com/sunpy/pyflct/issues/",
+      "license": "GNU GPL v3+",
+      "supported_python_versions": "3.12, 3.13, 3.14",
+      "use_compiled_extensions": "y",
+      "enable_dynamic_dev_versions": "y",
+      "include_example_code": "n",
+      "include_cruft_update_github_workflow": "n",
+      "use_pat_in_cruft_update_workflow": "y",
+      "use_extended_ruff_linting": "n",
+      "matrix_room_id": "",
+      "extra_ci_jobs": "",
+      "use_sunpy_pr_template": "y",
+      "oldestdeps_uv_resolution": "lowest-direct",
+      "_sphinx_theme": "sunpy",
+      "_parent_project": "",
+      "_install_requires": "",
+      "_copy_without_render": [
+        "docs/_templates",
+        "docs/_static",
+        ".github/workflows/zizmor.yml"
+      ],
+      "_template": "gh:sunpy/package-template",
+      "_commit": "e4d8810da99a6dfceaabaa620c58fee31e2152ab"
+    }
+  },
+  "directory": null,
+  "skip": [
+    "licenses/LICENSE.rst"
+  ]
+}

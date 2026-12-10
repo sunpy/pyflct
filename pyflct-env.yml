@@ -10,3 +10,4 @@ dependencies:
   - pytest
   - setuptools
   - setuptools-scm
+  - pytest-doctestplus

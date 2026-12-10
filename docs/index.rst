@@ -24,12 +24,18 @@ Other references you might find useful are:
 * `Analysing the Effects of Apodizing Windows on Local Correlation Tracking Using Nirvana Simulations of Convection <https://link.springer.com/article/10.1007/s11207-015-0659-2>`__
 * `Another version of pyflct <https://github.com/PyDL/pyflct>`__
 
-Contents
-========
 .. toctree::
    :maxdepth: 1
+   :caption: Contents:
 
    install
    generated/gallery/index
    pyflct
    whatsnew/index
+
+Indices and tables
+==================
+
+* :ref:`genindex`
+* :ref:`modindex`
+* :ref:`search`
