@@ -25,7 +25,7 @@ def arrays_test():
 
 def test_two_read_write(arrays_test):
     """
-    This test is written to veify that the wrapped function is able to
+    This test is written to verify that the wrapped function is able to
     correctly write and read two numpy arrays.
     """
     # Here a temporary dat file is created and two numpy arrays are written in it.
@@ -59,17 +59,13 @@ def test_two_read_write(arrays_test):
     # when wrong value of order is given to any read or write function.
     order = "random"
 
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="can only be 'row' or 'column'"):
         write_2_images(file_name, arrays_test[0], arrays_test[1], order)
-
-    assert str(record.value) == "The order of the arrays is not correctly specified. It can only be 'row' or 'column'"
 
     order = "random"
 
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="can only be 'row' or 'column'"):
         _ = read_2_images(file_name, order)
-
-    assert str(record.value) == "The order of the arrays is not correctly specified. It can only be 'row' or 'column'"
 
 
 def test_three_read_write(arrays_test):
@@ -110,17 +106,13 @@ def test_three_read_write(arrays_test):
     # when wrong value of order is given to any read or write function.
     order = "random"
 
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="can only be 'row' or 'column'"):
         write_3_images(file_name, arrays_test[0], arrays_test[1], arrays_test[2], order)
-
-    assert str(record.value) == "The order of the arrays is not correctly specified. It can only be 'row' or 'column'"
 
     order = "random"
 
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="can only be 'row' or 'column'"):
         _ = read_3_images(file_name, order)
-
-    assert str(record.value) == "The order of the arrays is not correctly specified. It can only be 'row' or 'column'"
 
 
 def test_swaps(arrays_test):

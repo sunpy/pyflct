@@ -83,30 +83,20 @@ def test_flct_array(images, outputs):
     # when wrong values of any optional parameter are passed to the flct function.
     order = "random"
 
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="can only be 'row' or 'column'"):
         _ = flct.flct(images[0], images[1], 1, 1, 5, order, kr=0.5)
 
-    assert str(record.value) == "The order of the arrays is not correctly specified. It can only be 'row' or 'column'"
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="Skip value must be greater than zero"):
         _ = flct.flct(images[0], images[1], 1, 1, 5, kr=0.5, skip=-1)
 
-    assert str(record.value) == "Skip value must be greater than zero."
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="must be less than skip"):
         _ = flct.flct(images[0], images[1], 1, 1, 5, kr=0.5, skip=1, xoff=4)
 
-    assert str(record.value) == "The absolute value of 'xoff' and 'yoff' must be less than skip."
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="'kr' must be between 0 and 20"):
         _ = flct.flct(images[0], images[1], 1, 1, 5, kr=40)
 
-    assert str(record.value) == "The value of 'kr' must be between 0 and 20."
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="greater than the input dimensions"):
         _ = flct.flct(images[0], images[1], 1, 1, 5, kr=0.5, skip=1000)
-
-    assert str(record.value) == "Skip is greater than the input dimensions"
 
 
 def test_flct_dat(images_dat, outputs_dat):
@@ -124,30 +114,20 @@ def test_flct_dat(images_dat, outputs_dat):
     # the flct function.
     order = "random"
 
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="can only be 'row' or 'column'"):
         _ = flct.flct(images_dat[0], images_dat[1], 1, 1, 5, order, kr=0.5)
 
-    assert str(record.value) == "The order of the arrays is not correctly specified. It can only be 'row' or 'column'"
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="Skip value must be greater than zero"):
         _ = flct.flct(images_dat[0], images_dat[1], 1, 1, 5, kr=0.5, skip=-1)
 
-    assert str(record.value) == "Skip value must be greater than zero."
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="must be less than skip"):
         _ = flct.flct(images_dat[0], images_dat[1], 1, 1, 5, kr=0.5, skip=1, xoff=4)
 
-    assert str(record.value) == "The absolute value of 'xoff' and 'yoff' must be less than skip."
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="'kr' must be between 0 and 20"):
         _ = flct.flct(images_dat[0], images_dat[1], 1, 1, 5, kr=40)
 
-    assert str(record.value) == "The value of 'kr' must be between 0 and 20."
-
-    with pytest.raises(ValueError) as record:
+    with pytest.raises(ValueError, match="greater than the input dimensions"):
         _ = flct.flct(images_dat[0], images_dat[1], 1, 1, 5, kr=0.5, skip=1000)
-
-    assert str(record.value) == "Skip is greater than the input dimensions"
 
 
 def test_flct_optional(images_dat):
