@@ -6,8 +6,8 @@ from collections import defaultdict
 from glob import glob
 
 import numpy as np
-from distutils.core import Extension
 from extension_helpers import get_compiler
+from setuptools import Extension
 
 ROOT = os.path.dirname(__file__)
 
